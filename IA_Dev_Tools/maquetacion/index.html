@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroVoz IA - Asistente del Campo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="asistente">
+    <header>
+      <div class="encabezado-top">
+        <h1>🌱 AgroVoz IA · Asistente de Cosecha</h1>
+        <span class="estado-red">📶 Modo rural activo</span>
+      </div>
+      <p class="aviso">⚠️ Respuestas generadas con IA: verifica las dosis de insumos con un agrónomo local antes de aplicar.</p>
+    </header>
+
+    <section class="chat">
+      <div class="mensaje usuario">
+        📷 <em>[Foto enviada: hoja_cafe.jpg]</em><br>
+        ¿Qué tiene esta mata de café y a cómo está la carga hoy?
+      </div>
+
+      <div class="mensaje asistente">
+        Parece <strong>roya del cafeto</strong> (manchas amarillas bajo la hoja). Te recomiendo aplicar fungicida cúprico en las primeras horas de la mañana.<br><br>
+        💰 <strong>Precio hoy:</strong> Carga de café pergamino seco a <strong>$2.180.000 COP</strong>.
+        <p class="fuente">Fuentes: <a href="#">Boletín Federacafé</a> · <a href="#">Central Mayorista de Antioquia</a></p>
+      </div>
+
+      <div class="mensaje usuario">
+        🎤 <em>Nota de voz (0:08): "¿Me puedes pedir el insumo a crédito?"</em>
+      </div>
+
+      <div class="mensaje asistente error">
+        No tengo acceso a compras ni créditos directos. Consulta disponibilidad en la cooperativa de tu vereda.
+      </div>
+    </section>
+
+    <form>
+      <label for="pregunta">Tu consulta (texto, foto de hoja o audio)</label>
+      <div class="controles-input">
+        <button type="button" class="btn-media" title="Subir foto de cultivo">📷</button>
+        <button type="button" class="btn-media" title="Grabar nota de voz">🎤</button>
+        <input id="pregunta" placeholder="Ej.: ¿a cómo está el bulto de papa en Corabastos?">
+        <button type="submit" class="btn-enviar">Enviar</button>
+      </div>
+    </form>
+
+    <a class="humano" href="#">👨‍🌾 Hablar con un ingeniero agrónomo</a>
+  </main>
+
+</body>
+</html>
