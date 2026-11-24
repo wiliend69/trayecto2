@@ -50,6 +50,102 @@
 
     <a class="humano" href="#">👨‍🌾 Hablar con un ingeniero agrónomo</a>
   </main>
+   <script src="script.js">
+     // 1. Antes de enviar la pregunta al modelo, oculta los datos personales
+function protegerDatos(texto) {
+  return texto
+    .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, "[correo]")
+    .replace(/\b3\d{9}\b/g, "[celular]")
+    .replace(/\b\d{6,10}\b/g, "[documento]");
+}
 
+// 2. ¿El tema necesita a una persona? Salud, emergencias o decisiones financieras
+const ALTO_IMPACTO = [
+  "dolor", "medicamento", "síntoma", "diagnóstico", "intoxicación", "veneno",
+  "notas", "sacar", "expulsar", "permanencia", 
+  "dinero", "préstamo", "crédito", "fiado", "hipoteca"
+];
+
+function requiereHumano(pregunta) {
+  const texto = pregunta.toLowerCase();
+  return ALTO_IMPACTO.some((palabra) => texto.includes(palabra));
+}
+
+// 3. El aviso que va bajo cada respuesta
+function aviso(fuentes) {
+  if (fuentes.length === 0) {
+    return "Respuesta generada con IA sin fuentes: no la uses para decisiones importantes.";
+  }
+  return `Respuesta generada con IA a partir de ${fuentes.length} fuentes: ${fuentes.join(", ")}. Verifica los datos importantes.`;
+}
+
+// --- CONEXIÓN CON LA INTERFAZ DE AGROVOZ IA ---
+const formulario = document.querySelector("form");
+const inputPregunta = document.getElementById("pregunta");
+const contenedorChat = document.querySelector(".chat");
+
+formulario.addEventListener("submit", (evento) => {
+  evento.preventDefault(); // Evita que la página se recargue
+
+  const textoOriginal = inputPregunta.value.trim();
+  if (!textoOriginal) return;
+
+  // Paso 1: Limpiar datos sensibles antes de procesar
+  const textoSeguro = protegerDatos(textoOriginal);
+
+  // Mostrar el mensaje del usuario en el chat (ya protegido)
+  agregarMensaje(textoSeguro, "usuario");
+  inputPregunta.value = "";
+
+  // Paso 2: Evaluar si la consulta requiere intervención humana
+  if (requiereHumano(textoSeguro)) {
+    const alertaHumano = `
+      ⚠️ Este tema involucra finanzas, salud o decisiones críticas.<br>
+      No puedo gestionar créditos ni emergencias médicas. Por favor, comunícate directamente con un especialista o usa el botón de abajo para hablar con un <strong>ingeniero agrónomo</strong>.
+    `;
+    agregarMensaje(alertaHumano, "asistente error");
+    return;
+  }
+
+  // Paso 3: Simular respuesta del asistente con fuentes y aviso legal
+  simularRespuestaAgro(textoSeguro);
+});
+
+function simularRespuestaAgro(pregunta) {
+  let respuesta = "";
+  let fuentes = [];
+
+  if (pregunta.toLowerCase().includes("papa") || pregunta.toLowerCase().includes("precio")) {
+    respuesta = "💰 <strong>Precio de referencia hoy:</strong> Bulto de papa pastusa (50 kg) entre <strong>$85.000 y $95.000 COP</strong> según calidad.";
+    fuentes = ["SIPSA - DANE", "Corabastos", "Central Mayorista de Antioquia"];
+  } else if (pregunta.toLowerCase().includes("plaga") || pregunta.toLowerCase().includes("hoja")) {
+    respuesta = "🌿 Para controlar plagas foliares, revisa el envés de las hojas temprano en la mañana y evita aplicar productos en horas de sol fuerte.";
+    fuentes = ["Manual Técnico ICA", "Agrosavia"];
+  } else {
+    respuesta = "🌱 Entendido. Para darte un dato exacto sobre tu cultivo, dime en qué municipio estás y qué variedad sembraste.";
+    fuentes = []; // Sin fuentes para probar el mensaje de advertencia
+  }
+
+  // Construir el bloque final con la función aviso()
+  const textoAviso = aviso(fuentes);
+  const contenidoFinal = `
+    ${respuesta}
+    <p class="fuente">ℹ️ ${textoAviso}</p>
+  `;
+
+  agregarMensaje(contenidoFinal, "asistente");
+}
+
+function agregarMensaje(html, clases) {
+  const div = document.createElement("div");
+  div.className = `mensaje ${clases}`;
+  div.innerHTML = html;
+  contenedorChat.appendChild(div);
+  contenedorChat.scrollTop = contenedorChat.scrollHeight; // Baja el scroll automáticamente
+}
+
+// Prueba rápida en consola (como en tu ejemplo)
+console.log(protegerDatos("Escríbeme a ana@riwi.io o al 3001234567, cédula 10203040"));
+   </script>
 </body>
 </html>
